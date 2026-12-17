@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitly — Daily Habit Tracker</title>
+  <meta
+    name="description"
+    content="Habitly helps you build lasting daily habits, track streaks, and stay consistent with clean visual insights."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient background gradients -->
+  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+      <div class="brand">
+        <a href="#" class="brand__link" aria-label="Habitly Home">
+          <span class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="10" fill="url(#habitlyGrad)" />
+              <path
+                d="M9.5 16.5L13.8 20.8L22.5 11.5"
+                stroke="white"
+                stroke-width="2.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <defs>
+                <linearGradient id="habitlyGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Habitly</span>
+            <span class="brand__tagline">Build consistency daily</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-pill nav-pill--active">Today</a>
+        <a href="#habits" class="nav-pill">Habits</a>
+        <a href="#habits" class="nav-pill">Streaks</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="date-badge" aria-label="Current week">
+          <span class="date-badge__dot" aria-hidden="true"></span>
+          <span>Week 51 · Thu</span>
+        </div>
+
+        <a href="#habits" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Habit</span>
+        </a>
+
+        <div class="avatar" title="Alex Rivera">AR</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Intro Banner -->
+      <section class="intro-row" aria-label="Daily greeting">
+        <div>
+          <p class="intro-eyebrow">Daily Dashboard</p>
+          <h1 class="intro-title">Stay on track, one day at a time.</h1>
+        </div>
+        <div class="streak-callout">
+          <span class="streak-callout__flame" aria-hidden="true">🔥</span>
+          <div>
+            <p class="streak-callout__label">Active Momentum</p>
+            <p class="streak-callout__value">12-day perfect streak</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUMMARY STATS ==================== -->
+      <section id="overview" class="stats-section" aria-label="Summary statistics">
+        <div class="stats-grid">
+          <!-- Stat 1: Today's Completion -->
+          <article class="stat-card stat-card--indigo" style="--delay: 0.05s">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Today's Progress</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__metric-row">
+                <strong class="stat-card__value">4<span class="stat-card__muted">/6</span></strong>
+                <span class="stat-pill stat-pill--up">67% done</span>
+              </div>
+              <div class="mini-progress" aria-hidden="true">
+                <span class="mini-progress__fill" style="--progress: 67%"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stat 2: Current Streak -->
+          <article class="stat-card stat-card--amber" style="--delay: 0.12s">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Best Streak</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-2-8-1.5 1.5-2.5 2-3.5 2C13 4 12.5 3 12 2z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__metric-row">
+                <strong class="stat-card__value">21 <span class="stat-card__unit">days</span></strong>
+                <span class="stat-pill stat-pill--warm">Personal Best</span>
+              </div>
+              <p class="stat-card__hint">Morning Hydration leads</p>
+            </div>
+          </article>
+
+          <!-- Stat 3: Weekly Consistency -->
+          <article class="stat-card stat-card--emerald" style="--delay: 0.19s">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Weekly Consistency</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__metric-row">
+                <strong class="stat-card__value">88%</strong>
+                <span class="stat-pill stat-pill--emerald">+12% wk</span>
+              </div>
+              <p class="stat-card__hint">37 of 42 targets hit</p>
+            </div>
+          </article>
+
+          <!-- Stat 4: Total Check-ins -->
+          <article class="stat-card stat-card--rose" style="--delay: 0.26s">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total Check-ins</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-card__body">
+              <div class="stat-card__metric-row">
+                <strong class="stat-card__value">142</strong>
+                <span class="stat-pill stat-pill--violet">Top 5%</span>
+              </div>
+              <p class="stat-card__hint">Since Nov 1, 2026</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== HABIT CARDS GRID ==================== -->
+      <section id="habits" class="habits-section" aria-label="Habit cards">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Today's Habits</h2>
+            <p class="section-subtitle">Tap any check button to toggle completion state</p>
+          </div>
+          <div class="legend" aria-label="Weekly dot legend">
+            <span class="legend__item"><span class="dot dot--done"></span>Done</span>
+            <span class="legend__item"><span class="dot dot--today"></span>Today</span>
+            <span class="legend__item"><span class="dot dot--missed"></span>Pending</span>
+          </div>
+        </div>
+
+        <div class="habits-grid">
+          <!-- Habit Card 1 (Checked by default) -->
+          <article class="habit-card" style="--accent: #06b6d4; --accent-soft: rgba(6, 182, 212, 0.14); --delay: 0.1s">
+            <input type="checkbox" id="habit-1" class="habit-toggle" checked />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">💧</span>
+                  <span class="habit-category">Health</span>
+                </div>
+                <label for="habit-1" class="check-btn" aria-label="Toggle Morning Hydration">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">Morning Hydration</h3>
+                <p class="habit-goal">Drink 500ml water after waking up</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 21d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today-done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>100%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 100%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Card 2 (Checked by default) -->
+          <article class="habit-card" style="--accent: #6366f1; --accent-soft: rgba(99, 102, 241, 0.14); --delay: 0.16s">
+            <input type="checkbox" id="habit-2" class="habit-toggle" checked />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">💻</span>
+                  <span class="habit-category">Deep Work</span>
+                </div>
+                <label for="habit-2" class="check-btn" aria-label="Toggle Deep Focus Block">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">Deep Focus Block</h3>
+                <p class="habit-goal">90 minutes distraction-free coding</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 14d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today-done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>92%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 92%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Card 3 (Checked by default) -->
+          <article class="habit-card" style="--accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.14); --delay: 0.22s">
+            <input type="checkbox" id="habit-3" class="habit-toggle" checked />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">🏃</span>
+                  <span class="habit-category">Fitness</span>
+                </div>
+                <label for="habit-3" class="check-btn" aria-label="Toggle 30-Min Workout">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">30-Min Movement</h3>
+                <p class="habit-goal">Outdoor run or mobility session</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 9d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today-done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>78%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 78%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Card 4 (Checked by default) -->
+          <article class="habit-card" style="--accent: #8b5cf6; --accent-soft: rgba(139, 92, 246, 0.14); --delay: 0.28s">
+            <input type="checkbox" id="habit-4" class="habit-toggle" checked />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">🧘</span>
+                  <span class="habit-category">Mindfulness</span>
+                </div>
+                <label for="habit-4" class="check-btn" aria-label="Toggle Mindful Breathing">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">Mindful Breathing</h3>
+                <p class="habit-goal">10 minutes guided box breathing</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 12d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today-done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>95%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 95%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Card 5 (Unchecked / Pending) -->
+          <article class="habit-card" style="--accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14); --delay: 0.34s">
+            <input type="checkbox" id="habit-5" class="habit-toggle" />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">📚</span>
+                  <span class="habit-category">Learning</span>
+                </div>
+                <label for="habit-5" class="check-btn" aria-label="Toggle Read 20 Pages">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">Read 20 Pages</h3>
+                <p class="habit-goal">Non-fiction or system design notes</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 7d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>72%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 72%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Card 6 (Unchecked / Pending) -->
+          <article class="habit-card" style="--accent: #ec4899; --accent-soft: rgba(236, 72, 153, 0.14); --delay: 0.4s">
+            <input type="checkbox" id="habit-6" class="habit-toggle" />
+            <div class="habit-card__inner">
+              <div class="habit-card__header">
+                <div class="habit-badge-group">
+                  <span class="habit-icon" aria-hidden="true">🌙</span>
+                  <span class="habit-category">Sleep</span>
+                </div>
+                <label for="habit-6" class="check-btn" aria-label="Toggle Digital Sunset">
+                  <svg class="check-btn__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </label>
+              </div>
+
+              <div class="habit-card__content">
+                <h3 class="habit-title">Digital Sunset</h3>
+                <p class="habit-goal">Screens off 45 mins before sleep</p>
+              </div>
+
+              <div class="habit-meta">
+                <span class="streak-tag">🔥 5d streak</span>
+                <span class="status-label status-label--done">Completed</span>
+                <span class="status-label status-label--pending">Pending</span>
+              </div>
+
+              <div class="week-strip" aria-label="7-day completion">
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">M</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot day-dot--done"></span><span class="day-name">W</span></div>
+                <div class="day-col"><span class="day-dot day-dot--today"></span><span class="day-name">T</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">F</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+                <div class="day-col"><span class="day-dot"></span><span class="day-name">S</span></div>
+              </div>
+
+              <div class="habit-progress">
+                <div class="habit-progress__labels">
+                  <span>Weekly Goal</span>
+                  <strong>64%</strong>
+                </div>
+                <div class="progress-track">
+                  <span class="progress-fill" style="--progress: 64%"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Habitly · Crafted with pure HTML &amp; CSS</p>
+    </footer>
+  </div>
+</body>
+</html>
